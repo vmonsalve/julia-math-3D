@@ -169,7 +169,6 @@ Esto permitió observar cómo funcionan internamente las mallas utilizadas en gr
 
 ---
 
-
 - Nombre: Cubo
 - Idea: construir una figura tridimensional utilizando vértices y triángulos.
 
@@ -252,5 +251,61 @@ Esto conecta directamente con cómo funcionan los videojuegos y motores gráfico
 **Resultado GLMakie**
 
 ![Cubo GLMakie](visualizaciones/cubo_glmakie.png "Cubo generado con GLMakie")
+
+
+- Nombre: Cilindro
+- Idea: construir una figura tridimensional con bases circulares y superficie lateral recta.
+
+```math
+\begin{aligned}
+x &= r\cos(\theta) \\
+y &= r\sin(\theta) \\
+z &\in [-h/2, h/2]
+\end{aligned}
+```
+
+Donde:
+
+- `r` es el radio del cilindro
+- `h` es la altura
+- `\theta` recorre el círculo base de 0 a $2\pi$
+
+### Qué está pasando
+
+El cilindro se construye así:
+
+1. Se generan puntos en dos círculos paralelos (base inferior y superior).
+2. Cada círculo se aproxima con varios vértices distribuidos uniformemente.
+3. Las bases se rellenan uniendo cada punto con el centro, formando triángulos isósceles.
+4. La superficie lateral se forma uniendo los puntos de ambos círculos con pares de triángulos, creando "rectángulos" triangulados.
+
+Visualmente, las bases parecen círculos, pero internamente son polígonos regulares y los triángulos convergen en el centro, generando el patrón de estrella.
+
+### Operaciones matemáticas involucradas
+
+El sistema utiliza:
+
+- trigonometría para calcular los puntos de los círculos
+- coordenadas polares
+- mallas triangulares
+- interpolación espacial
+
+Las funciones trigonométricas:
+
+```math
+\cos(\theta),\ \sin(\theta)
+```
+
+permiten distribuir los vértices en las bases circulares.
+
+La superficie lateral se genera conectando los puntos correspondientes de ambos círculos.
+
+### Observaciones interesantes
+
+Al igual que en otras figuras, las bases circulares no son perfectamente lisas, sino aproximadas por triángulos isósceles. Esto produce un patrón visible en el centro si el número de segmentos es bajo.
+
+**Resultado GLMakie**
+
+![Cilindro GLMakie](visualizaciones/cilindro_glmakie.png "Cilindro generado con GLMakie")
 
 
